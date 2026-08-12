@@ -10,7 +10,7 @@ $taskName = "StockDeskAutoStart"
 Write-Host "App: $appDir"
 Write-Host ""
 
-# Liberar puerto 3000 si hay proceso zombie opcional? No matamos nada automaticamente.
+# Liberar puerto 3001 si hay proceso zombie opcional? No matamos nada automaticamente.
 
 Write-Host "1) Probando script oculto..."
 Start-Process -FilePath "wscript.exe" -ArgumentList "`"$vbsPath`"" -WorkingDirectory $appDir
@@ -28,13 +28,13 @@ if ($task) {
 }
 
 Write-Host ""
-Write-Host "3) Puerto 3000:"
-$listening = netstat -ano | Select-String ":3000\s+.*LISTENING"
+Write-Host "3) Puerto 3001:"
+$listening = netstat -ano | Select-String ":3001\s+.*LISTENING"
 if ($listening) {
-  Write-Host "   OK - hay proceso en 3000"
+  Write-Host "   OK - hay proceso en 3001"
   $listening | ForEach-Object { Write-Host "   $_" }
 } else {
-  Write-Host "   NO escucha en 3000 todavia (revisa el log)."
+  Write-Host "   NO escucha en 3001 todavia (revisa el log)."
 }
 
 Write-Host ""
@@ -46,4 +46,4 @@ if (Test-Path $logFile) {
 }
 
 Write-Host ""
-Write-Host "Abre en el navegador: http://localhost:3000"
+Write-Host "Abre en el navegador: http://localhost:3001"

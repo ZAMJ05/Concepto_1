@@ -12,7 +12,7 @@ export function publicOriginFromHeaders(request: {
     try {
       return new URL(request.url).host;
     } catch {
-      return "localhost:3000";
+      return "localhost:3001";
     }
   })();
 
@@ -24,7 +24,7 @@ export function publicOriginFromHeaders(request: {
     host.startsWith("[::]") ||
     host === "::"
   ) {
-    host = "localhost:3000";
+    host = "localhost:3001";
   }
 
   const proto =

@@ -1,9 +1,9 @@
-# Detiene StockDesk / procesos Node que usan el puerto 3000
+# Detiene StockDesk / procesos Node que usan el puerto 3001
 # y libera el DLL de Prisma para poder hacer npm run build.
 #   powershell -ExecutionPolicy Bypass -File .\scripts\windows\stop-stockdesk.ps1
 
 $ErrorActionPreference = "Continue"
-$ports = @(3000)
+$ports = @(3001)
 
 Write-Host "Buscando procesos en puerto(s): $($ports -join ', ')"
 
@@ -22,7 +22,7 @@ foreach ($port in $ports) {
 $pids = $pids | Select-Object -Unique
 
 if (-not $pids -or $pids.Count -eq 0) {
-  Write-Host "No hay proceso escuchando en 3000."
+  Write-Host "No hay proceso escuchando en 3001."
 } else {
   foreach ($procId in $pids) {
     try {

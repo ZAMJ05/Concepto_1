@@ -5,7 +5,7 @@
 Abre **PowerShell** en la carpeta del proyecto:
 
 ```powershell
-cd C:\Users\sistemas2\Music\Proyecto0.1
+cd C:\Users\sistemas2\Music\Concepto_1
 git pull
 npm install
 npm run db:init
@@ -26,7 +26,7 @@ Eso registra:
 powershell -ExecutionPolicy Bypass -File .\scripts\windows\test-autostart.ps1
 ```
 
-Luego abre: http://localhost:3000
+Luego abre: http://localhost:3001
 
 ## Error EPERM al hacer `npm run build`
 
@@ -67,5 +67,5 @@ powershell -ExecutionPolicy Bypass -File .\scripts\windows\uninstall-autostart.p
 ## Notas
 
 - La PC debe tener **sesión iniciada** (puede estar bloqueada).
-- El servicio usa el puerto **3000** en toda la red (`0.0.0.0`).
+- El servicio usa el puerto **3001** en toda la red (`0.0.0.0`), para no chocar con el inventario IT (puerto 3000).
 - Si moviste la carpeta del proyecto, reinstala el autostart.

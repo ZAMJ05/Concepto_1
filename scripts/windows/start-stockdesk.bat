@@ -9,7 +9,7 @@ REM ============================================================
 set "APP_DIR=%~dp0..\.."
 for %%I in ("%APP_DIR%") do set "APP_DIR=%%~fI"
 
-set "PORT=3000"
+set "PORT=3001"
 set "LOG_DIR=%APP_DIR%\logs"
 set "LOG_FILE=%LOG_DIR%\stockdesk-startup.log"
 set "DB_FILE=%APP_DIR%\data\stockdesk.db"

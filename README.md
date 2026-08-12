@@ -44,7 +44,7 @@ npm run env:init
 npm run db:init
 ```
 
-Abre [http://localhost:3000](http://localhost:3000).
+Abre [http://localhost:3001](http://localhost:3001) (el puerto **3000** lo usa el inventario IT).
 
 ### Acceso en red local (LAN)
 
@@ -53,6 +53,8 @@ npm run dev:lan
 # o producción
 npm run build && npm run start:lan
 ```
+
+Desde otro equipo: `http://TU_IP:3001` (el inventario IT sigue en el puerto 3000).
 
 En `.env` para HTTP en LAN:
 
