@@ -1,19 +1,24 @@
 # StockDesk — Inventario General
 
-Aplicación web para gestionar inventario de equipos IT: dashboard, ciclo de vida, asignaciones, stock, puestos y control de accesos (admin / user).
+Aplicación web para gestionar el **inventario general de la empresa** (mobiliario, herramientas, vehículos, uniformes, papelería, seguridad, maquinaria, etc.).
+
+Clon adaptado de [Proyecto0.1 / AssetDesk](https://github.com/ZAMJ05/Proyecto0.1) (inventario IT): misma base (dashboard, asignaciones, stock, ciclo de vida, puestos y roles), sin funciones específicas de TI (AnyDesk, laptops, etc.).
 
 ## Características
 
-1. **Dashboard** con equipos activos, cambios recientes, activos sin asignar, totales y deshabilitados (clic para filtrar).
-2. **Ciclo de vida**: renovación a 4 años desde la compra y mantenimiento de cómputo cada 6 meses.
-3. **Asignaciones** de equipos/complementos a usuarios + historial.
-4. **Stock / reserva** de equipos nuevos.
-5. **Alta de inventario** con nombre, categoría, marca, modelo, serial, no. inventario, estado, fechas, AnyDesk (laptops activas) y notas.
-6. **Filtros avanzados** y vista de usuarios con sus activos.
-7. **Búsqueda general** (serial o usuario), exportación CSV/PDF y gráficas.
-8. **Puestos** para asignar a usuarios.
-9. Persistencia en **SQLite** (Prisma).
-10. Roles **ADMIN** (CRUD) y **USER** (solo consulta).
+1. **Dashboard** con activos, cambios recientes, sin asignar, totales y por categoría.
+2. **Ciclo de vida**: renovación (5 años) en categorías aplicables y mantenimiento preventivo cada 6 meses (vehículos, maquinaria, electrodomésticos, seguridad).
+3. **Asignaciones** de activos a personal + historial.
+4. **Stock / reserva** de artículos nuevos.
+5. **Alta de inventario** con categoría, marca, modelo, serial, no. inventario, ubicación, estado, fechas y notas.
+6. **Filtros**, búsqueda general, exportación CSV/PDF y gráficas.
+7. **Puestos** para organizar al personal.
+8. Persistencia en **SQLite** (Prisma).
+9. Roles **ADMIN** (CRUD) y **USER** (solo consulta).
+
+## Categorías
+
+Mobiliario · Herramientas · Vehículo · Uniforme · Papelería · Equipo de seguridad · Electrodoméstico · Material de oficina · Maquinaria · Consumibles · Otros
 
 ## Requisitos
 
@@ -28,9 +33,9 @@ npm run db:init
 npm run dev
 ```
 
-- `db:init` prepara la BD **sin borrar** datos (crea admin solo si esta vacia).
-- Los datos se guardan en `data/stockdesk.db` (ruta absoluta en `.env`).
-- **No uses `db:setup`/`db:seed` en el dia a dia**: reinician la BD demo y borran cambios.
+- `db:init` prepara la BD **sin borrar** datos (crea admin solo si está vacía).
+- Los datos se guardan en `data/stockdesk.db`.
+- **No uses `db:setup`/`db:seed` en el día a día**: reinician la BD demo.
 
 Si ves `Environment variable not found: DATABASE_URL`:
 
@@ -43,75 +48,38 @@ Abre [http://localhost:3000](http://localhost:3000).
 
 ### Acceso en red local (LAN)
 
-Para que otros equipos de tu red empresarial vean la app:
-
 ```bash
-# desarrollo
 npm run dev:lan
-
-# o producción (recomendado en red)
-npm run build
-npm run start:lan
+# o producción
+npm run build && npm run start:lan
 ```
 
-1. En tu PC, obtén tu IP local:
-   - Windows: `ipconfig` → busca **IPv4** (ej. `192.168.1.45`)
-   - macOS/Linux: `ip addr` o `hostname -I`
-2. Desde otro equipo abre: `http://TU_IP:3000` (ej. `http://192.168.1.45:3000`)
-3. Si no carga, permite el puerto **3000** en el Firewall de Windows (entrada TCP).
-4. Tu PC y los demás deben estar en la misma red/VLAN (o con enrutamiento permitido).
-
-Si ves el login pero **no entra al dashboard**, es la cookie de sesión en HTTP.
-Asegúrate de tener en `.env`:
+En `.env` para HTTP en LAN:
 
 ```
 COOKIE_SECURE="false"
 ```
 
-Luego reinicia (`npm run start:lan` o `npm run dev:lan`).
-Solo pon `COOKIE_SECURE="true"` cuando publiques con HTTPS.
-
 ## Acceso inicial
 
-Las credenciales de demo **no se muestran en la app**. Solo se crean al ejecutar `npm run db:seed` / `db:setup` y se imprimen en la terminal del seed. Cámbialas después del primer acceso desde **Accesos app**.
+Las credenciales de demo se imprimen al ejecutar `npm run db:seed` / `db:setup`. Cámbialas desde **Accesos app**.
 
 ## Scripts
 
-- `npm run dev` — servidor de desarrollo
+- `npm run dev` — desarrollo
 - `npm run build` / `npm start` — producción
-- `npm run db:init` — crea/actualiza esquema **sin borrar** datos
-- `npm run db:setup` — SOLO demo: borra todo y carga datos de prueba
-- `npm run db:seed -- --force` — reinicia demo (destructivo)
-- `npm run db:import` — importa JSON genéricos de MongoDB
-- `npm run db:import:ti` — importa el export inventario-ti (`assets/people/history/log`)
-- `postinstall`: prisma generate
-
-Para migrar desde MongoDB, ver `data/mongo-export/README.md`.
+- `npm run db:init` — esquema sin borrar datos
+- `npm run db:setup` — SOLO demo (destructivo)
+- `npm run db:import` — importa JSON genéricos
 
 ### Arranque automático en Windows
 
-Ver `scripts/windows/README.md`. Resumen:
-
-```powershell
-npm run build
-powershell -ExecutionPolicy Bypass -File .\scripts\windows\install-autostart.ps1
-powershell -ExecutionPolicy Bypass -File .\scripts\windows\test-autostart.ps1
-```
-
-Si falla, revisa `logs\stockdesk-startup.log`.
-
-Si `npm run build` marca **EPERM** con `query_engine-windows.dll.node`, detén la app primero:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\windows\stop-stockdesk.ps1
-npm run build
-```
+Ver `scripts/windows/README.md`.
 
 ## Variables de entorno
-
-Copia `.env.example` a `.env`:
 
 ```
 DATABASE_URL="file:./dev.db"
 JWT_SECRET="change-me-in-production"
+COOKIE_SECURE="false"
 ```
